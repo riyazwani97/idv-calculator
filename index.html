@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IDV Calculator</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#667eea,#764ba2);
+padding:20px;
+}
+
+.container{
+width:100%;
+max-width:450px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+color:white;
+}
+
+h1{
+text-align:center;
+margin-bottom:25px;
+font-size:28px;
+}
+
+label{
+display:block;
+margin-bottom:8px;
+font-weight:600;
+}
+
+input,select{
+width:100%;
+padding:14px;
+border:none;
+border-radius:10px;
+margin-bottom:18px;
+font-size:16px;
+outline:none;
+}
+
+button{
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+background:#ff6b6b;
+color:white;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#ff5252;
+transform:translateY(-2px);
+}
+
+.result{
+margin-top:25px;
+text-align:center;
+padding:20px;
+border-radius:15px;
+background:rgba(255,255,255,0.1);
+display:none;
+}
+
+.result h2{
+font-size:20px;
+margin-bottom:10px;
+}
+
+.idv{
+font-size:32px;
+font-weight:bold;
+color:#FFD700;
+}
+
+.dep{
+margin-top:10px;
+font-size:15px;
+opacity:.9;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>🚗 IDV Calculator</h1>
+
+<label>Vehicle Ex-Showroom Price (₹)</label>
+<input type="number" id="price" placeholder="Enter vehicle price">
+
+<label>Vehicle Age</label>
+<select id="age">
+<option value="5">Less than 6 Months</option>
+<option value="15">6 Months - 1 Year</option>
+<option value="20">1 - 2 Years</option>
+<option value="30">2 - 3 Years</option>
+<option value="40">3 - 4 Years</option>
+<option value="50">4 - 5 Years</option>
+<option value="60">More than 5 Years</option>
+</select>
+
+<button onclick="calculateIDV()">Calculate IDV</button>
+
+<div class="result" id="result">
+<h2>Estimated IDV</h2>
+<div class="idv" id="idvValue">₹0</div>
+<div class="dep" id="depValue"></div>
+</div>
+
+</div>
+
+<script>
+
+function calculateIDV(){
+
+let price=parseFloat(document.getElementById("price").value);
+let depreciation=parseFloat(document.getElementById("age").value);
+
+if(!price){
+alert("Please enter vehicle price");
+return;
+}
+
+let idv=price-(price*depreciation/100);
+
+document.getElementById("idvValue").innerHTML=
+"₹"+idv.toLocaleString('en-IN');
+
+document.getElementById("depValue").innerHTML=
+"Depreciation Applied: "+depreciation+"%";
+
+document.getElementById("result").style.display="block";
+}
+
+</script>
+
+</body>
+</html>
